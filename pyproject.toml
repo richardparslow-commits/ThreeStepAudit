@@ -8,7 +8,16 @@ dependencies = [
     # 1.66.1 intermittently accepted connections but served nothing on macOS;
     # see streamlit-1.66.1-serve-failure.md. Drop the exclusion once resolved.
     "streamlit>=1.59.0,!=1.66.1",
+    "pyarrow==24.0.0+aikido.2",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+pyarrow = { index = "aikido-pypi-repo" }
+
+[[tool.uv.index]]
+name = "aikido-pypi-repo"
+url = "https://pypi.aikido.io/2f8a902e2552c5831ff82"
+explicit = true
